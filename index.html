@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FERREGED · Distribuidores ferreteros en Lima</title>
+  <meta name="description" content="Distribuidor de pernos, bisagras, herramientas, electricidad y más para ferreterías de todo Lima. Arma tu pedido y recibe la cotización por WhatsApp.">
+  <meta name="theme-color" content="#020066">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <header class="barra">
+    <div class="barra__in">
+      <a href="#" class="marca" aria-label="FERREGED, inicio">
+        <svg class="logo" viewBox="0 0 400 80" role="img" aria-label="FERREGED Distribuidores Ferreteros"><path class="logo__tuerca" d="M200 -6 244 19v52l-44 25-44-25V19z"/><text class="logo__nombre" x="200" y="44" text-anchor="middle" textLength="392" lengthAdjust="spacingAndGlyphs">FERREGED</text><rect class="logo__banda" x="4" y="50" width="392" height="21"/><text class="logo__lema" x="200" y="65.5" text-anchor="middle">Distribuidores Ferreteros</text></svg>
+      </a>
+      <label class="buscador" for="buscar">
+        <span class="visually-hidden">Buscar producto</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="buscar" type="search" placeholder="Busca pernos, bisagras, cinta aislante…" autocomplete="off">
+      </label>
+      <button class="boton-pedido" type="button" data-abrir-pedido aria-controls="pedido">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14l-1.5 16h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>Mi pedido</span>
+        <span class="contador" data-contador aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="portada__texto">
+        <h1>Todo lo que tu ferretería repone, en un solo pedido</h1>
+        <p class="portada__bajada">Distribuimos pernos, bisagras, herramientas, material eléctrico y más de 200 productos a ferreterías de todo Lima. Arma tu lista aquí y te enviamos la cotización por WhatsApp.</p>
+        <div class="portada__acciones">
+          <a class="btn btn--primario" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn--linea" data-wa-directo href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+        <ul class="datos">
+          <li><strong>Reparto</strong> en todo Lima</li>
+          <li><strong>Cotización</strong> por WhatsApp</li>
+          <li><strong>Solo</strong> venta a ferreterías</li>
+        </ul>
+      </div>
+
+      <nav class="cajonera" aria-label="Categorías">
+        <div class="cajonera__marco" data-cajonera></div>
+      </nav>
+    </section>
+
+    <section class="pasos" aria-labelledby="pasos-titulo">
+      <h2 id="pasos-titulo">Cómo pedir</h2>
+      <ol>
+        <li><h3>Arma tu lista</h3><p>Agrega productos y cantidades. Anota la medida o el color en cada uno.</p></li>
+        <li><h3>Envíala por WhatsApp</h3><p>Tu pedido llega ordenado a nuestro equipo de ventas, listo para cotizar.</p></li>
+        <li><h3>Recibe precio y reparto</h3><p>Te respondemos con la cotización y coordinamos la entrega en tu ferretería.</p></li>
+      </ol>
+    </section>
+
+    <section id="catalogo" class="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="catalogo__cabeza">
+        <h2 id="catalogo-titulo" data-titulo-catalogo>Catálogo</h2>
+        <p class="catalogo__conteo" data-conteo aria-live="polite"></p>
+      </div>
+      <div class="filtros" role="toolbar" aria-label="Filtrar por categoría" data-filtros></div>
+      <ul class="productos" data-productos></ul>
+      <div class="vacio" data-vacio hidden>
+        <p>No encontramos “<span data-vacio-texto></span>” en el catálogo.</p>
+        <p>Puede que lo tengamos igual. Agrégalo como pedido especial y lo cotizamos.</p>
+        <button class="btn btn--primario" type="button" data-agregar-especial>Agregar como pedido especial</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__in">
+      <svg class="logo" viewBox="0 0 400 80" role="img" aria-label="FERREGED Distribuidores Ferreteros"><path class="logo__tuerca" d="M200 -6 244 19v52l-44 25-44-25V19z"/><text class="logo__nombre" x="200" y="44" text-anchor="middle" textLength="392" lengthAdjust="spacingAndGlyphs">FERREGED</text><rect class="logo__banda" x="4" y="50" width="392" height="21"/><text class="logo__lema" x="200" y="65.5" text-anchor="middle">Distribuidores Ferreteros</text></svg>
+      <p>Distribuidores ferreteros. Atendemos solo a ferreterías y negocios del rubro, con reparto en todo Lima.</p>
+      <p><a data-wa-directo href="#" target="_blank" rel="noopener">WhatsApp 936 357 235</a></p>
+      <p class="pie__nota">Precios a cotizar según cantidad. Las fotos son referenciales.</p>
+    </div>
+  </footer>
+
+  <!-- Panel del pedido -->
+  <div class="velo" data-velo hidden></div>
+  <aside id="pedido" class="pedido" aria-labelledby="pedido-titulo" aria-modal="true" role="dialog" hidden>
+    <div class="pedido__cabeza">
+      <h2 id="pedido-titulo">Mi pedido</h2>
+      <button class="icono" type="button" data-cerrar-pedido aria-label="Cerrar pedido">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="pedido__cuerpo">
+      <ul class="lineas" data-lineas></ul>
+      <div class="pedido__vacio" data-pedido-vacio>
+        <p>Tu pedido está vacío.</p>
+        <p>Agrega productos desde el catálogo con el botón “Agregar”.</p>
+        <button class="btn btn--linea" type="button" data-repetir hidden>Repetir mi último pedido</button>
+      </div>
+      <form class="cliente" data-cliente novalidate>
+        <h3>Datos para la cotización</h3>
+        <label>Nombre de la ferretería
+          <input name="ferreteria" autocomplete="organization" required>
+        </label>
+        <label>Distrito de entrega
+          <input name="distrito" list="distritos" required>
+        </label>
+        <label><span>RUC <span class="opcional">(opcional)</span></span>
+          <input name="ruc" inputmode="numeric" pattern="[0-9]{11}" maxlength="11">
+        </label>
+        <label><span>Comentario <span class="opcional">(opcional)</span></span>
+          <textarea name="comentario" rows="2" placeholder="Horario de recepción, referencia, etc."></textarea>
+        </label>
+        <p class="error" data-error role="alert" hidden></p>
+      </form>
+    </div>
+    <div class="pedido__pie">
+      <button class="btn btn--whatsapp" type="button" data-enviar>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.3c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.5 1.9 2.5 2.4.2.1.4.1.5 0l.7-.8c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .7-.3 1.4-1 1.8-.6.3-1.4.4-3-.3-2-.9-3.4-2.8-3.8-3.5-.5-.7-.8-1.6-.8-2.3 0-.8.3-1.3.5-1.8Z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+      <button class="enlace" type="button" data-vaciar>Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <datalist id="distritos"></datalist>
+  <div class="aviso" data-aviso role="status" aria-live="polite"></div>
+
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
